@@ -1,0 +1,134 @@
+# Builds Access Mastery for Apple Vision Pro, Apple TV, and Apple Watch in the
+# simulator, unsigned, and captures App Store sized screenshots as artifacts.
+# No signing and no upload.
+name: visionOS, tvOS, and watchOS build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: apple-platforms-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: visionOS
+            scheme: VoiceOverMasteryVision
+            sdk: xrsimulator
+            bundle: com.thompsonoffice.voiceovermastery
+            scenes: "browse devices chapter search practice"
+            width: 3840
+            height: 2160
+          - platform: tvOS
+            scheme: VoiceOverMasteryTV
+            sdk: appletvsimulator
+            bundle: com.thompsonoffice.voiceovermastery
+            scenes: "lessons path chapter browse about"
+            width: 3840
+            height: 2160
+          - platform: watchOS
+            scheme: VoiceOverMasteryWatch
+            sdk: watchsimulator
+            bundle: com.thompsonoffice.voiceovermastery.watchkitapp
+            scenes: "lessons path chapter"
+            width: 416
+            height: 496
+    name: ${{ matrix.platform }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Use the newest installed Xcode
+        run: |
+          shopt -s nullglob
+          candidates=(/Applications/Xcode_*.app)
+          if [ ${#candidates[@]} -eq 0 ]; then
+            XCODE=/Applications/Xcode.app
+          else
+            XCODE=$(printf '%s\n' "${candidates[@]}" | sort -V | tail -1)
+          fi
+          echo "Using $XCODE"
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i "${{ matrix.sdk }}" || true
+
+      - name: Check bundled JSON matches the chapters
+        run: |
+          python3 tools/export_book.py
+          git diff --exit-code -- VoiceOverMastery/Resources/book.json
+
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen xcbeautify
+          xcodegen generate
+
+      - name: Build for the simulator
+        run: |
+          set -o pipefail
+          mkdir -p build
+          xcodebuild build \
+            -project VoiceOverMastery.xcodeproj \
+            -scheme "${{ matrix.scheme }}" \
+            -sdk "${{ matrix.sdk }}" \
+            -configuration Debug \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            2>&1 | tee build/xcodebuild.log | xcbeautify --renderer github-actions
+
+      - name: Capture screenshots in the simulator
+        run: |
+          set -euo pipefail
+          APP=$(find build/DerivedData/Build/Products -maxdepth 2 -name 'AccessMastery.app' -type d | head -1)
+          echo "App: $APP"
+          UDID=$(python3 scripts/pick_platform_simulator.py "${{ matrix.platform }}")
+          echo "Simulator: $UDID"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP"
+          mkdir -p build/screenshots
+          n=1
+          for scene in ${{ matrix.scenes }}; do
+            xcrun simctl terminate "$UDID" "${{ matrix.bundle }}" || true
+            xcrun simctl launch "$UDID" "${{ matrix.bundle }}" -VoiceOverMasteryScreenshot "$scene"
+            sleep 8
+            out="build/screenshots/$(printf '%02d' $n)-$scene-raw.png"
+            xcrun simctl io "$UDID" screenshot "$out"
+            n=$((n+1))
+          done
+          python3 -m pip install --quiet pillow || pip3 install --quiet --break-system-packages pillow
+          python3 - <<'PY'
+          import glob
+          from PIL import Image
+          W, H = ${{ matrix.width }}, ${{ matrix.height }}
+          for path in sorted(glob.glob("build/screenshots/*-raw.png")):
+              im = Image.open(path).convert("RGB")
+              print(path, im.size)
+              if im.size != (W, H):
+                  scale = min(W / im.width, H / im.height)
+                  resized = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+                  canvas = Image.new("RGB", (W, H), (0, 0, 0))
+                  canvas.paste(resized, ((W - resized.width) // 2, (H - resized.height) // 2))
+                  im = canvas
+              im.save(path.replace("-raw.png", f"-{W}x{H}.png"))
+          PY
+          ls -la build/screenshots
+
+      - name: Upload screenshots and log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Access-Mastery-${{ matrix.platform }}
+          path: |
+            build/screenshots
+            build/xcodebuild.log
+          if-no-files-found: warn

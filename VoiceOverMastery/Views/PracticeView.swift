@@ -15,6 +15,8 @@ struct PracticeView: View {
     private var sliderHint: String {
         #if os(macOS)
         "An adjustable practice slider. Chapter 3.3 describes moving and interacting with items."
+        #elseif os(visionOS)
+        "An adjustable practice slider. Chapter 6.2 describes VoiceOver gestures on Apple Vision Pro."
         #else
         "An adjustable practice slider. Chapter 1.3 describes adjusting a slider."
         #endif

@@ -1,0 +1,113 @@
+# Archives, signs, and uploads the Apple Vision Pro or Apple TV app to the same
+# App Store Connect record as the iPhone and Mac app (universal purchase).
+# The Apple Watch app ships inside the iOS build; use the TestFlight upload workflow for it.
+#
+# Uses the repository secrets ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8, APPLE_TEAM_ID.
+# Started by hand. It adds the platform to the record if needed, then uploads a build.
+# It never submits a version for review.
+name: visionOS and tvOS App Store upload
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Platform to upload
+        type: choice
+        options: [visionOS, tvOS]
+        required: true
+      build_number:
+        description: Build number (CFBundleVersion)
+        default: "1"
+        required: true
+
+env:
+  APP_ID: "6838539593"
+
+jobs:
+  upload:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Choose the scheme
+        run: |
+          if [ "${{ inputs.platform }}" = "visionOS" ]; then
+            echo "SCHEME=VoiceOverMasteryVision" >> "$GITHUB_ENV"
+            echo "ASC_PLATFORM=VISION_OS" >> "$GITHUB_ENV"
+          else
+            echo "SCHEME=VoiceOverMasteryTV" >> "$GITHUB_ENV"
+            echo "ASC_PLATFORM=TV_OS" >> "$GITHUB_ENV"
+          fi
+
+      - name: Use the newest installed Xcode
+        run: |
+          shopt -s nullglob
+          candidates=(/Applications/Xcode_*.app)
+          if [ ${#candidates[@]} -eq 0 ]; then
+            XCODE=/Applications/Xcode.app
+          else
+            XCODE=$(printf '%s\n' "${candidates[@]}" | sort -V | tail -1)
+          fi
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
+
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen xcbeautify
+          xcodegen generate
+
+      - name: Write the App Store Connect API key
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/asc"
+          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8"
+
+      - name: Add the platform to the App Store Connect record if needed
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          python3 -m pip install --quiet pyjwt cryptography || pip3 install --quiet --break-system-packages pyjwt cryptography
+          ASC_KEY_PATH="$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8" python3 scripts/asc_ensure_platform.py "$APP_ID" "$ASC_PLATFORM" 1.0
+
+      - name: Archive (cloud-managed signing through the API key)
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project VoiceOverMastery.xcodeproj -scheme "$SCHEME" -configuration Release \
+            -destination "generic/platform=${{ inputs.platform }}" \
+            -archivePath "build/$SCHEME.xcarchive" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            CURRENT_PROJECT_VERSION="${{ inputs.build_number }}" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" | xcbeautify
+
+      - name: Export and upload to App Store Connect
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          sed "s/TEAM_ID_PLACEHOLDER/$APPLE_TEAM_ID/" scripts/ExportOptions-upload.plist > build/ExportOptions.plist
+          xcodebuild -exportArchive \
+            -archivePath "build/$SCHEME.xcarchive" \
+            -exportOptionsPlist build/ExportOptions.plist \
+            -exportPath build/export \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+      - name: Remove the key file
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/asc"

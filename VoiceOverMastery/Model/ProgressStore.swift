@@ -143,6 +143,21 @@ final class ProgressStore: ObservableObject {
         defaults.removeObject(forKey: Self.lastSectionKey)
     }
 
+    /// The device each platform's screenshots start on.
+    static var screenshotDevice: String {
+        #if os(macOS)
+        return "mac"
+        #elseif os(tvOS)
+        return "tv"
+        #elseif os(watchOS)
+        return "watch"
+        #elseif os(visionOS)
+        return "vision"
+        #else
+        return "iphone"
+        #endif
+    }
+
     /// Used only by the Mac screenshot helper. Sets the first-launch gate so a
     /// specific screen can be captured without clicking through the welcome flow.
     func applyScreenshotLaunch(_ scene: String) {
@@ -160,11 +175,7 @@ final class ProgressStore: ObservableObject {
             clearDevice()
         default:
             choose(.voiceOver)
-            #if os(macOS)
-            chooseDevice("mac")
-            #else
-            chooseDevice("iphone")
-            #endif
+            chooseDevice(Self.screenshotDevice)
             if scene == "chapter" {
                 noteOpened("3.1")
             }

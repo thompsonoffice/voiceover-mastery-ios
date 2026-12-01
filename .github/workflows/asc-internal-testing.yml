@@ -1,0 +1,31 @@
+# Internal TestFlight only: finds or creates the internal beta group, adds builds, lists testers.
+# Never submits for external beta review or App Review. Logs never print emails.
+name: TestFlight internal testing
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [list, apply]
+        default: list
+      builds:
+        description: Space-separated PLATFORM:VERSION:BUILD, e.g. IOS:1.1:4 MAC_OS:1.1:4
+        default: "IOS:1.1:4 MAC_OS:1.1:4 TV_OS:1.0:1 VISION_OS:1.0:1"
+
+jobs:
+  internal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Internal testing
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          pip install --quiet pyjwt cryptography
+          mkdir -p "$RUNNER_TEMP/asc"
+          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc/key.p8"
+          ASC_KEY_PATH="$RUNNER_TEMP/asc/key.p8" python3 scripts/asc_internal_testing.py 6838539593 "${{ inputs.mode }}" ${{ inputs.builds }}
+          rm -rf "$RUNNER_TEMP/asc"

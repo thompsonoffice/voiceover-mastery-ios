@@ -8,6 +8,11 @@ name: Mac App Store upload
 
 on:
   workflow_dispatch:
+    inputs:
+      build_number:
+        description: Build number (CFBundleVersion)
+        default: "4"
+        required: true
 
 jobs:
   upload:
@@ -54,7 +59,7 @@ jobs:
             -destination "generic/platform=macOS" \
             -archivePath build/VoiceOverMasteryMac.xcarchive \
             DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic \
-            CURRENT_PROJECT_VERSION="3" \
+            CURRENT_PROJECT_VERSION="${{ inputs.build_number }}" \
             -allowProvisioningUpdates \
             -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8" \
             -authenticationKeyID "$ASC_KEY_ID" \
@@ -89,7 +94,7 @@ jobs:
             -derivedDataPath build/DerivedData-shots \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            CURRENT_PROJECT_VERSION="3" | xcbeautify
+            CURRENT_PROJECT_VERSION="${{ inputs.build_number }}" | xcbeautify
           APP=$(find build/DerivedData-shots -name 'VoiceOverMastery.app' -type d | head -1)
           echo "APP=$APP" >> "$GITHUB_ENV"
           echo "Found $APP"

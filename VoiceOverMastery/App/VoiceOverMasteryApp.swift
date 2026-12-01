@@ -52,6 +52,9 @@ struct VoiceOverMasteryApp: App {
                     .padding()
             }
         }
+        #if os(visionOS)
+        .defaultSize(width: 1280, height: 860)
+        #endif
         #if os(macOS)
         .defaultSize(width: 1100, height: 740)
         .commands {
@@ -72,12 +75,20 @@ struct VoiceOverMasteryApp: App {
 }
 
 struct RootView: View {
+    /// visionOS draws bordered buttons filled with the tint. A primary (white) tint there
+    /// would hide white labels, so visionOS keeps the system tint.
+    #if os(visionOS)
+    static let tint: Color? = nil
+    #else
+    static let tint: Color? = Color.primary
+    #endif
+
     @AppStorage(TextSizeOption.storageKey) private var textSize: TextSizeOption = .system
     @AppStorage(StrongContrast.storageKey) private var strongContrast = false
 
     var body: some View {
         GateView()
-            .tint(Color.primary)
+            .tint(RootView.tint)
             .listRowSeparatorTint(Color.primary)
             .modifier(SolidScrollEdges())
             .environment(\.strongContrast, strongContrast)

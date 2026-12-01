@@ -128,6 +128,8 @@ struct GateView: View {
             AudienceView()
         } else if progress.audience == .sighted && !progress.orientationComplete {
             OrientationView(isGate: true)
+        } else if progress.deviceID == nil {
+            DevicePickerView(isGate: true)
         } else {
             ContentView()
         }

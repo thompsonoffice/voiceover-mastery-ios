@@ -274,7 +274,7 @@ struct AboutView: View {
                     .accessibilityHeading(.h1)
                 section("What this is") {
                     Text("Access Mastery is an offline reader for a complete guide to VoiceOver, a title in SRTS: Screen Reader Training Suite. The chapters are the book's text. The app adds browsing by device, search, bookmarks, progress, a quick reference built only from each chapter's quick reference summary, and a practice screen of real controls.")
-                    Text("This app is not an Apple manual, and it is not affiliated with, endorsed by, or published by Apple. Apple's user guides remain the authority when a setting or gesture changes. VoiceOver, iPhone, iPad, Mac, Apple Watch, Apple TV, and Apple Vision Pro are trademarks of Apple Inc.")
+                    Text("This app is not an Apple manual, and it is not affiliated with, endorsed by, or published by Apple. Apple's user guides remain the authority when a setting or gesture changes. VoiceOver, iPhone, iPad, Mac, Apple Watch, Apple TV, Apple Vision Pro, and HomePod are trademarks of Apple Inc.")
                     Text("Planned App Store price: $3.99. This app does not include a purchase link.")
                 }
                 section("What is included") {

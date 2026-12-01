@@ -1,0 +1,78 @@
+============================================================
+VOICEOVER MASTERY: THE COMPLETE APPLE GUIDE
+A book in SRTS: Screen Reader Training Suite
+Part 8. HomePod
+Chapter 8.2. VoiceOver Gestures and Touch Controls on HomePod
+============================================================
+
+OVERVIEW
+With VoiceOver on, the top of HomePod works like a tiny touch screen: you find a control first, then act on it. Apple's touch controls page puts it this way: as on iPhone and iPad, the controls require an extra tap when VoiceOver is turned on. For example, you tap twice to pause playback.
+
+This chapter lists only the gestures Apple documents for HomePod and HomePod mini.
+
+
+WHAT YOU'LL LEARN
+- How to find and select a control on top of HomePod.
+- How to play, pause, change volume, and skip with VoiceOver on.
+- How to reach Siri with VoiceOver on.
+- How the same actions work when VoiceOver is off, so you can tell the two apart.
+
+
+FIND AND SELECT A CONTROL
+- Tap or drag your finger on the top of HomePod to hear the name of the control under your finger and select it.
+- Drag until you hear the control you want to use.
+
+
+VOICEOVER GESTURES APPLE DOCUMENTS
+- Double-tap to use the selected control, or Play/Pause if no control is selected.
+- Play or pause: select a play or pause control, then double-tap.
+- Change the volume: select a volume control, then double-tap and hold. The volume changes continuously while you hold your finger down.
+- Use Siri: when Play/Pause is selected, double-tap and hold. You can also use your voice to get Siri's attention.
+- Skip to the next song: triple-tap.
+- Go back to the previous song: quadruple-tap, while listening to a playlist or album.
+
+
+THE SAME ACTIONS WITH VOICEOVER OFF
+Apple's touch controls page lists these for HomePod without VoiceOver, which shows where the extra tap comes from:
+
+- Play and pause: tap the top of HomePod while media is playing. Tap again to resume.
+- Volume: tap, or touch and hold, the plus or minus button.
+- Next track: double-tap the top of HomePod.
+- Previous track: triple-tap, in a playlist or album only.
+- Dismiss an alarm or timer: tap anywhere on the top of HomePod.
+- Siri: touch and hold the top of HomePod until the multicolored light appears, then make your request.
+
+
+TROUBLESHOOTING
+- If double taps are not being recognized, Apple's Double-Tap Timeout setting controls the time allowed between two taps. Find it in the Home app under HomePod > Settings > Accessibility > VoiceOver.
+- If VoiceOver speech competes with music, Audio Ducking lowers the media volume while VoiceOver is speaking. It is in the same place.
+- If you want VoiceOver off, ask Siri to "Turn off VoiceOver," or turn it off in the Home app.
+- Apple's HomePod pages do not give other VoiceOver troubleshooting steps. For anything else, use Apple Support for HomePod.
+
+
+PRACTICE EXERCISE
+1. Start some music on HomePod, for example by asking Siri.
+2. With VoiceOver on, drag a finger slowly across the top of HomePod and listen for each control name.
+3. Select the play or pause control, then double-tap to pause. Double-tap again to resume.
+4. Select a volume control, then double-tap and hold until the volume is where you want it.
+5. In a playlist or album, triple-tap to skip forward, then quadruple-tap to go back.
+
+
+QUICK REFERENCE SUMMARY
+- Touch or drag on top of HomePod to hear and select a control.
+- Double-tap: use the selected control, or Play/Pause if nothing is selected.
+- Double-tap and hold on a volume control: change volume continuously.
+- Double-tap and hold on Play/Pause: Siri.
+- Triple-tap: next song. Quadruple-tap: previous song in a playlist or album.
+- With VoiceOver on, every control takes one extra tap compared with VoiceOver off.
+
+
+SOURCES
+Use VoiceOver on HomePod or HomePod mini, Apple Support:
+https://support.apple.com/en-us/105025
+
+Use VoiceOver on HomePod, HomePod User Guide:
+https://support.apple.com/guide/homepod/use-voiceover-rz0j2m88twyx/homepod
+
+Use the touch controls on HomePod, HomePod User Guide:
+https://support.apple.com/guide/homepod/use-the-touch-controls-apd7ba1aa325/homepod

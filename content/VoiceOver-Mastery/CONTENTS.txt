@@ -5,6 +5,7 @@ CONTENTS
 ============================================================
 
 This is the full first edition, written in November 2026.
+Part 8, HomePod, was added in December 2026.
 Start with README.txt if you are new to the book, then Part 0.
 iPhone is the longest part and teaches the shared VoiceOver ideas.
 Later parts tell you what is the same on each other Apple platform
@@ -260,9 +261,20 @@ PART 7. APPS, PRACTICE, AND SOURCES
     About 1118 words
 
 
+PART 8. HOMEPOD
+---------------
+8.1 Getting Started with VoiceOver on HomePod
+    File: 08-HomePod/01-getting-started-on-homepod.txt
+    About 682 words
+
+8.2 VoiceOver Gestures and Touch Controls on HomePod
+    File: 08-HomePod/02-homepod-gestures-and-controls.txt
+    About 661 words
+
+
 COUNTS
 ------
-Chapters, not counting the README: 54
-Chapter word count: 49288
-Total words including README: 50334
+Chapters, not counting the README: 56
+Chapter word count: 50631
+Total words including README: 51677
 

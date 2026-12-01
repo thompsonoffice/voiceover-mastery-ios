@@ -1,0 +1,81 @@
+============================================================
+VOICEOVER MASTERY: THE COMPLETE APPLE GUIDE
+A book in SRTS: Screen Reader Training Suite
+Part 8. HomePod
+Chapter 8.1. Getting Started with VoiceOver on HomePod
+============================================================
+
+OVERVIEW
+HomePod and HomePod mini have no screen. VoiceOver on HomePod speaks the names of the touch controls on top of the speaker as you touch them, and it adds VoiceOver gestures for playback. Apple documents it in the HomePod User Guide and in an Apple Support article for HomePod and HomePod mini.
+
+HomePod does not run App Store apps, so there is no Access Mastery app for HomePod. You learn HomePod VoiceOver from this chapter on your iPhone, iPad, or Mac, and you turn it on from the Home app on one of those devices or with Siri.
+
+This chapter is based on the HomePod User Guide for HomePod software version 27.2 or later and the Apple Support article published October 29, 2026. Siri availability, features, and commands vary by language, and country and region.
+
+
+WHAT YOU'LL LEARN
+- What VoiceOver does on a speaker with no screen.
+- How VoiceOver settings can carry over during setup.
+- How to turn VoiceOver on or off with Siri or in the Home app.
+- The three VoiceOver settings Apple lists for HomePod: Speaking Rate, Double-Tap Timeout, and Audio Ducking.
+
+
+WHAT VOICEOVER DOES ON HOMEPOD
+Apple describes VoiceOver on HomePod and HomePod mini as a way to hear the names of the controls you touch. The controls are on the top of the speaker. With VoiceOver on, you touch or drag to hear a control's name, and then use VoiceOver gestures to use it. The next chapter covers those gestures.
+
+
+VOICEOVER DURING SETUP
+Apple's Support article says that if you set up HomePod or HomePod mini with an iPhone or iPad that uses VoiceOver, your VoiceOver settings from that device automatically transfer to HomePod or HomePod mini. You can start using VoiceOver immediately.
+
+You can also turn VoiceOver on or off after setup, using either method below.
+
+
+TURN VOICEOVER ON OR OFF WITH SIRI
+1. Use your voice to get Siri's attention.
+2. Say something like "Turn on VoiceOver" or "Turn off VoiceOver."
+
+
+TURN VOICEOVER ON OR OFF IN THE HOME APP
+Apple's steps, for the Home app on iPhone, iPad, or Mac:
+
+1. Open the Home app.
+2. Tap or click HomePod, then tap or click the Settings button.
+3. Select Accessibility.
+4. Select VoiceOver.
+5. Turn VoiceOver on or off.
+
+With VoiceOver on your iPhone, the Home app is an ordinary iPhone app. Use the iPhone gestures from Part 1 to find the HomePod, the Settings button, and the switches.
+
+
+VOICEOVER SETTINGS FOR HOMEPOD
+The same VoiceOver screen in the Home app has three settings that Apple lists:
+
+- Speaking Rate: how fast VoiceOver speaks the names of controls and feedback.
+- Double-Tap Timeout: the time allowed between two taps for VoiceOver to register a double tap.
+- Audio Ducking: lowers the media volume on HomePod while VoiceOver is speaking.
+
+Apple does not list a rotor, typing, braille, or voice choice for VoiceOver on HomePod, so this book does not describe any.
+
+
+PRACTICE EXERCISE
+1. On your iPhone, open the Home app and find your HomePod.
+2. Open its Settings, then Accessibility, then VoiceOver.
+3. Listen to the VoiceOver switch and the three settings without changing them.
+4. If VoiceOver is off, turn it on, or ask Siri on HomePod to "Turn on VoiceOver."
+5. Leave the settings screen open while you try the gestures in the next chapter, so you can turn VoiceOver off again if you want.
+
+
+QUICK REFERENCE SUMMARY
+- HomePod has no screen and no App Store apps. VoiceOver speaks the touch controls on top.
+- Setting up with an iPhone or iPad that uses VoiceOver transfers VoiceOver settings to HomePod.
+- Siri: say "Turn on VoiceOver" or "Turn off VoiceOver."
+- Home app: HomePod > Settings > Accessibility > VoiceOver.
+- Settings Apple lists: Speaking Rate, Double-Tap Timeout, Audio Ducking.
+
+
+SOURCES
+Use VoiceOver on HomePod or HomePod mini, Apple Support:
+https://support.apple.com/en-us/105025
+
+Use VoiceOver on HomePod, HomePod User Guide:
+https://support.apple.com/guide/homepod/use-voiceover-rz0j2m88twyx/homepod

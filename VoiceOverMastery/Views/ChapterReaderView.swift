@@ -2,6 +2,8 @@ import SwiftUI
 
 struct ChapterReaderView: View {
     let chapter: Chapter
+    /// Set when a lesson path opens one section of the chapter.
+    var startSectionID: String? = nil
     @EnvironmentObject private var library: Library
     @EnvironmentObject private var progress: ProgressStore
 
@@ -47,8 +49,12 @@ struct ChapterReaderView: View {
             }
             .clipped()
             .onAppear {
-                let sectionToRestore = progress.lastChapterID == chapter.id ? progress.lastSectionID : nil
+                let sectionToRestore = startSectionID
+                    ?? (progress.lastChapterID == chapter.id ? progress.lastSectionID : nil)
                 progress.noteOpened(chapter.id)
+                if let startSectionID {
+                    progress.noteSection(chapter.id, startSectionID)
+                }
                 if let sectionToRestore {
                     DispatchQueue.main.async {
                         proxy.scrollTo(sectionToRestore, anchor: .top)

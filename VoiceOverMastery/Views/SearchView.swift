@@ -17,7 +17,7 @@ struct SearchView: View {
                 TextField("Search", text: $query)
                     .font(.body)
                     .autocorrectionDisabled()
-                    #if os(iOS)
+                    #if os(iOS) || os(visionOS)
                     .textInputAutocapitalization(.never)
                     #endif
                     .accessibilityLabel("Search")

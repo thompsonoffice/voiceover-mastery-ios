@@ -107,9 +107,35 @@ enum OrientationCopy {
         }.joined(separator: "\n")
     }
 
+
+    /// Orientation on Apple Vision Pro. It only points at the Vision Pro chapters and adds no gestures.
+    static let visionSections: [CopySection] = [
+        CopySection(
+            heading: "About this screen",
+            paragraphs: [
+                "This screen is an orientation for the Access Mastery app. It is not a chapter of the book, and it does not add gestures or commands."
+            ]
+        ),
+        CopySection(
+            heading: "Turn VoiceOver on and off safely",
+            paragraphs: [
+                "Chapter 6.1 gives Apple's steps for turning VoiceOver on and off on Apple Vision Pro, and how its pinch gestures are named. Read it before you turn VoiceOver on, so you know how to turn it off again.",
+                "Chapter 6.2 explains the VoiceOver gestures and the rotor on Apple Vision Pro."
+            ]
+        ),
+        CopySection(
+            heading: "Using the guide",
+            paragraphs: [
+                "Choose Continue to open the guide. Each chapter keeps the book's wording. Progress and bookmarks stay on this Apple Vision Pro. Nothing is sent anywhere."
+            ]
+        )
+    ]
+
     static var currentSections: [CopySection] {
         #if os(macOS)
         macSections
+        #elseif os(visionOS)
+        visionSections
         #else
         sections
         #endif
@@ -152,9 +178,24 @@ enum PracticeCopy {
         macSections.map { ([$0.heading] + $0.paragraphs).joined(separator: "\n") }.joined(separator: "\n")
     }
 
+
+    /// Practice intro on Apple Vision Pro. It points at Vision Pro chapters only and adds no gestures.
+    static let visionSections: [CopySection] = [
+        CopySection(
+            heading: "About this practice screen",
+            paragraphs: [
+                "This screen is a practice surface inside Access Mastery. It is not a chapter, and it does not add VoiceOver gestures.",
+                "The controls below are a real button, a real slider, and a real list, with labels and hints. Chapter 6.1 explains turning VoiceOver on, and Chapter 6.2 explains the gestures and the rotor on Apple Vision Pro.",
+                "This screen provides a Practice rotor so you can move among these controls with the rotor. The rotor name and the action names belong to this practice screen."
+            ]
+        )
+    ]
+
     static var currentSections: [CopySection] {
         #if os(macOS)
         macSections
+        #elseif os(visionOS)
+        visionSections
         #else
         sections
         #endif

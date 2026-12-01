@@ -118,9 +118,15 @@ struct GateView: View {
     @EnvironmentObject private var progress: ProgressStore
     @EnvironmentObject private var library: Library
 
+    #if os(visionOS)
+    private static let screenshotChapter = "6.2"
+    #else
+    private static let screenshotChapter = "3.1"
+    #endif
+
     var body: some View {
         if let scene = ScreenshotLaunch.scene, scene == "chapter",
-           let chapter = library.book.chapter("3.1") {
+           let chapter = library.book.chapter(Self.screenshotChapter) {
             NavigationStack {
                 ChapterReaderView(chapter: chapter)
             }

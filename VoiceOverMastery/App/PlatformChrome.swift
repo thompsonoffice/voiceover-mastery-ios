@@ -4,7 +4,7 @@ extension View {
     /// iOS-only compact navigation bar. On Mac the title already sits in the window toolbar.
     @ViewBuilder
     func inlineNavigationBar() -> some View {
-        #if os(iOS)
+        #if os(iOS) || os(visionOS)
         self.navigationBarTitleDisplayMode(.inline)
         #else
         self

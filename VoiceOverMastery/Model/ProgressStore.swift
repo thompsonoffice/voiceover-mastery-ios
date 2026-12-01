@@ -10,6 +10,7 @@ final class ProgressStore: ObservableObject {
     static let lastSectionKey = "voiceovermastery.lastSection"
     static let audienceKey = "voiceovermastery.audience"
     static let orientationKey = "voiceovermastery.orientationComplete"
+    static let deviceKey = "voiceovermastery.device"
 
     enum Audience: String {
         case voiceOver
@@ -22,6 +23,8 @@ final class ProgressStore: ObservableObject {
     @Published private(set) var lastSectionID: String?
     @Published private(set) var audience: Audience?
     @Published private(set) var orientationComplete: Bool
+    /// The device chosen in "Choose your device", a book part ID such as "tv".
+    @Published private(set) var deviceID: String?
 
     private let defaults: UserDefaults
 
@@ -37,6 +40,7 @@ final class ProgressStore: ObservableObject {
             audience = nil
         }
         orientationComplete = defaults.bool(forKey: Self.orientationKey)
+        deviceID = defaults.string(forKey: Self.deviceKey)
     }
 
     func isComplete(_ id: String) -> Bool { completedIDs.contains(id) }
@@ -112,6 +116,16 @@ final class ProgressStore: ObservableObject {
         defaults.removeObject(forKey: Self.audienceKey)
     }
 
+    func chooseDevice(_ id: String) {
+        deviceID = id
+        defaults.set(id, forKey: Self.deviceKey)
+    }
+
+    func clearDevice() {
+        deviceID = nil
+        defaults.removeObject(forKey: Self.deviceKey)
+    }
+
     func clearCompleted() {
         completedIDs = []
         defaults.set(completedIDs, forKey: Self.completedKey)
@@ -129,6 +143,21 @@ final class ProgressStore: ObservableObject {
         defaults.removeObject(forKey: Self.lastSectionKey)
     }
 
+    /// The device each platform's screenshots start on.
+    static var screenshotDevice: String {
+        #if os(macOS)
+        return "mac"
+        #elseif os(tvOS)
+        return "tv"
+        #elseif os(watchOS)
+        return "watch"
+        #elseif os(visionOS)
+        return "vision"
+        #else
+        return "iphone"
+        #endif
+    }
+
     /// Used only by the Mac screenshot helper. Sets the first-launch gate so a
     /// specific screen can be captured without clicking through the welcome flow.
     func applyScreenshotLaunch(_ scene: String) {
@@ -141,8 +170,12 @@ final class ProgressStore: ObservableObject {
             choose(.sighted)
             orientationComplete = false
             defaults.set(false, forKey: Self.orientationKey)
+        case "devices":
+            choose(.voiceOver)
+            clearDevice()
         default:
             choose(.voiceOver)
+            chooseDevice(Self.screenshotDevice)
             if scene == "chapter" {
                 noteOpened("3.1")
             }

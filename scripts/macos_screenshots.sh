@@ -47,6 +47,7 @@ capture chapter 04-chapter-31
 capture search 05-search
 capture practice 06-practice
 capture more 07-more
+capture devices 08-devices
 
 echo "Wrote screenshots to $OUT"
 ls -la "$OUT"

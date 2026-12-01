@@ -216,6 +216,15 @@ struct OptionalIdentifier: ViewModifier {
 
 struct PartLabel: View {
     let part: Part
+
+    /// visionOS windows are glass; a solid black or white box looks out of place there.
+    static func background(_ scheme: ColorScheme) -> Color {
+        #if os(visionOS)
+        return .clear
+        #else
+        return scheme == .dark ? .black : .white
+        #endif
+    }
     @Environment(\.colorScheme) private var scheme
 
     private var ink: Color { scheme == .dark ? .white : .black }
@@ -231,7 +240,7 @@ struct PartLabel: View {
         }
         .padding(8)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(scheme == .dark ? Color.black : Color.white)
+        .background(PartLabel.background(scheme))
         .padding(.vertical, 8)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(part.platform), \(part.chapters.count) \(part.chapters.count == 1 ? "chapter" : "chapters")")

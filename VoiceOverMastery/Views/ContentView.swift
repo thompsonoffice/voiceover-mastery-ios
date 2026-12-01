@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    #if os(iOS)
+    #if !os(macOS)
     @SceneStorage("VoiceOverMastery.selectedTab") private var tab: AppTab = .browse
     #endif
 

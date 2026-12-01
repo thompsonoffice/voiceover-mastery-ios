@@ -11,7 +11,7 @@ struct AudienceView: View {
                         .font(.largeTitle.weight(.bold))
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityHeading(.h1)
-                    Text("An offline guide to VoiceOver on iPhone, iPad, Mac, Apple Watch, Apple TV, and Apple Vision Pro. Choose the introduction that fits you. You can change this later in More.")
+                    Text("An offline guide to VoiceOver on iPhone, iPad, Mac, Apple Vision Pro, Apple Watch, Apple TV, and HomePod. Choose the introduction that fits you. You can change this later in More.")
                         .font(.body)
                     VStack(alignment: .leading, spacing: 12) {
                         Button("I use VoiceOver") {

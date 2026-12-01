@@ -73,4 +73,17 @@ final class ProgressStoreTests: XCTestCase {
         sighted.completeOrientation()
         XCTAssertTrue(ProgressStore(defaults: defaults).orientationComplete)
     }
+
+    func testDeviceChoicePersists() {
+        let suite = "VoiceOverMasteryDeviceTest"
+        let defaults = UserDefaults(suiteName: suite)!
+        defaults.removePersistentDomain(forName: suite)
+        let store = ProgressStore(defaults: defaults)
+        XCTAssertNil(store.deviceID)
+        store.chooseDevice("homepod")
+        XCTAssertEqual(ProgressStore(defaults: defaults).deviceID, "homepod")
+        store.clearDevice()
+        XCTAssertNil(ProgressStore(defaults: defaults).deviceID)
+        defaults.removePersistentDomain(forName: suite)
+    }
 }

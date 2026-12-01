@@ -23,6 +23,17 @@ final class VoiceOverMasteryUITests: XCTestCase {
         let button = app.buttons["I use VoiceOver"]
         XCTAssertTrue(button.waitForExistence(timeout: 15), "welcome choice")
         button.tap()
+        chooseDevice("iphone")
+    }
+
+    private func chooseDevice(_ id: String) {
+        XCTAssertTrue(app.staticTexts["devicePickerTitle"].waitForExistence(timeout: 10), "device picker")
+        let device = app.buttons["device-\(id)"]
+        XCTAssertTrue(device.waitForExistence(timeout: 5), "device \(id)")
+        if !device.isHittable {
+            app.swipeUp()
+        }
+        device.tap()
         XCTAssertTrue(app.tabBars.buttons["Browse"].waitForExistence(timeout: 10))
     }
 
@@ -113,7 +124,7 @@ final class VoiceOverMasteryUITests: XCTestCase {
         XCTAssertTrue(shortcut.exists)
         audit("Sighted orientation")
         app.buttons["orientationContinue"].tap()
-        XCTAssertTrue(app.tabBars.buttons["Browse"].waitForExistence(timeout: 10))
+        chooseDevice("iphone")
     }
 
     func testChapterHeadingsMarkCompleteAndResume() {
@@ -222,7 +233,36 @@ final class VoiceOverMasteryUITests: XCTestCase {
         XCTAssertTrue(size.waitForExistence(timeout: 10), "Accessibility size 3")
         size.tap()
         tab("Browse")
-        XCTAssertTrue(app.buttons["part-iphone"].waitForExistence(timeout: 10))
+        // At this size the lesson path rows push the device list below the fold.
+        XCTAssertTrue(app.buttons["yourPath"].waitForExistence(timeout: 10))
+        let part = app.buttons["part-iphone"]
+        var down = 0
+        while !part.exists && down < 8 {
+            app.swipeUp()
+            down += 1
+        }
+        XCTAssertTrue(part.waitForExistence(timeout: 10))
+    }
+
+    func testDevicePickerAndHomePodLessonPath() {
+        let button = app.buttons["I use VoiceOver"]
+        XCTAssertTrue(button.waitForExistence(timeout: 15))
+        button.tap()
+        XCTAssertTrue(app.staticTexts["devicePickerTitle"].waitForExistence(timeout: 10))
+        for id in ["iphone", "ipad", "mac", "vision", "watch", "tv", "homepod"] {
+            XCTAssertTrue(app.buttons["device-\(id)"].exists, id)
+        }
+        audit("Device picker")
+        chooseDevice("homepod")
+        let path = app.buttons["yourPath"]
+        XCTAssertTrue(path.waitForExistence(timeout: 10))
+        path.tap()
+        XCTAssertTrue(app.staticTexts["pathIntro"].waitForExistence(timeout: 10))
+        audit("HomePod lesson path")
+        let lesson = app.buttons["lesson-8.1"]
+        XCTAssertTrue(lesson.waitForExistence(timeout: 5))
+        lesson.tap()
+        XCTAssertTrue(app.staticTexts["chapterTitle"].waitForExistence(timeout: 10))
     }
 
     func testAccessibilityAuditMainScreens() {

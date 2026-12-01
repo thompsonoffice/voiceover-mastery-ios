@@ -26,6 +26,7 @@ PARTS = [
     ("05-Apple-TV", "tv", 5, "Apple TV", True),
     ("06-Vision-Pro", "vision", 6, "Apple Vision Pro", True),
     ("07-Apps-and-Practice", "apps", 7, "Apps and Practice", False),
+    ("08-HomePod", "homepod", 8, "HomePod", True),
 ]
 
 HEADING_RE = re.compile(r"^[A-Z0-9][A-Z0-9'’,/&\-\(\):\". ]+$")
@@ -274,8 +275,8 @@ def main() -> None:
             raise SystemExit(f"index {entry['term']!r} references missing chapters {missing}")
 
     chapters = [chapter for part in parts for chapter in part["chapters"]]
-    if len(chapters) != 54:
-        raise SystemExit(f"expected 54 chapters, found {len(chapters)}")
+    if len(chapters) != 56:
+        raise SystemExit(f"expected 56 chapters, found {len(chapters)}")
     word_count = sum(len(words(chapter["sourceBody"])) for chapter in chapters)
     book = {
         "title": "Access Mastery",

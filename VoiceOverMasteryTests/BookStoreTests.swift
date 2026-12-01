@@ -17,12 +17,12 @@ final class BookStoreTests: XCTestCase {
         text.split(whereSeparator: \.isWhitespace).map(String.init)
     }
 
-    func testBundledGuideHas54Chapters() {
+    func testBundledGuideHas56Chapters() {
         XCTAssertEqual(book.title, "Access Mastery")
-        XCTAssertEqual(book.chapterCount, 54)
-        XCTAssertEqual(book.chapters.count, 54)
-        XCTAssertEqual(book.parts.map(\.id), ["about", "iphone", "ipad", "mac", "watch", "tv", "vision", "apps"])
-        XCTAssertEqual(book.devices.map(\.platform), ["iPhone", "iPad", "Mac", "Apple Watch", "Apple TV", "Apple Vision Pro"])
+        XCTAssertEqual(book.chapterCount, 56)
+        XCTAssertEqual(book.chapters.count, 56)
+        XCTAssertEqual(book.parts.map(\.id), ["about", "iphone", "ipad", "mac", "watch", "tv", "vision", "apps", "homepod"])
+        XCTAssertEqual(book.devices.map(\.platform), ["iPhone", "iPad", "Mac", "Apple Watch", "Apple TV", "Apple Vision Pro", "HomePod"])
         XCTAssertEqual(book.part("iphone")?.chapters.count, 25)
         XCTAssertEqual(book.part("ipad")?.chapters.count, 5)
         XCTAssertEqual(book.part("mac")?.chapters.count, 9)
@@ -31,8 +31,9 @@ final class BookStoreTests: XCTestCase {
         XCTAssertEqual(book.part("vision")?.chapters.count, 3)
         XCTAssertEqual(book.part("apps")?.chapters.count, 3)
         XCTAssertEqual(book.part("about")?.chapters.count, 2)
+        XCTAssertEqual(book.part("homepod")?.chapters.count, 2)
         XCTAssertGreaterThan(book.wordCount, 45000)
-        XCTAssertEqual(book.index.count, 92)
+        XCTAssertEqual(book.index.count, 94)
     }
 
     func testChapterIDsAreUniqueAndTitledFromTheBook() throws {
@@ -91,7 +92,7 @@ final class BookStoreTests: XCTestCase {
     }
 
     func testQuickReferenceIsOnlyQuickReferenceBullets() {
-        let expected = ["about": 13, "iphone": 157, "ipad": 28, "mac": 50, "watch": 21, "tv": 15, "vision": 20, "apps": 14]
+        let expected = ["about": 13, "iphone": 157, "ipad": 28, "mac": 50, "watch": 21, "tv": 15, "vision": 20, "apps": 14, "homepod": 11]
         for (partID, count) in expected {
             let items = book.quickReference(for: partID)
             XCTAssertEqual(items.count, count, partID)
@@ -193,4 +194,39 @@ final class BookStoreTests: XCTestCase {
         XCTAssertFalse(practice.localizedCaseInsensitiveContains("five-finger"))
     }
 #endif
+
+    func testDevicePickerListsSevenDevicesInOrder() {
+        XCTAssertEqual(DevicePaths.all.map(\.id), ["iphone", "ipad", "mac", "vision", "watch", "tv", "homepod"])
+        XCTAssertEqual(DevicePaths.all.map(\.name), ["iPhone", "iPad", "Mac", "Apple Vision Pro", "Apple Watch", "Apple TV", "HomePod"])
+        XCTAssertEqual(DevicePaths.all.filter(\.lessonsOnly).map(\.id), ["homepod"])
+        for device in DevicePaths.all {
+            XCTAssertNotNil(book.part(device.id), device.id)
+        }
+    }
+
+    func testEveryLessonPathHasAllStepsAndResolves() {
+        for device in DevicePaths.all {
+            XCTAssertEqual(device.steps.map(\.stage), LessonStage.allCases, device.id)
+            for step in device.steps {
+                XCTAssertFalse(step.title.isEmpty)
+                XCTAssertTrue(!step.lessons.isEmpty || step.note != nil, "\(device.id) \(step.id) has no lesson and no note")
+                for lesson in step.lessons {
+                    let chapter = book.chapter(lesson.chapterID)
+                    XCTAssertNotNil(chapter, "\(device.id) \(lesson.id)")
+                    if let sectionID = lesson.sectionID {
+                        XCTAssertTrue(chapter?.sections.contains { $0.id == sectionID } == true, "\(device.id) \(lesson.id)")
+                    }
+                }
+            }
+        }
+    }
+
+    func testHomePodChaptersUseOnlyAppleSources() {
+        for id in ["8.1", "8.2"] {
+            let sources = book.chapter(id)?.sections.first { $0.kind == .sources }?.text ?? ""
+            let links = sources.split(separator: "\n").filter { $0.hasPrefix("http") }
+            XCTAssertFalse(links.isEmpty, id)
+            XCTAssertTrue(links.allSatisfy { $0.hasPrefix("https://support.apple.com/") }, id)
+        }
+    }
 }

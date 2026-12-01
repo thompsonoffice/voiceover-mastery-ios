@@ -4,8 +4,8 @@
   "series": "SRTS: Screen Reader Training Suite",
   "edition": "First edition, November 2026",
   "author": "Hunter Thompson",
-  "chapterCount": 54,
-  "wordCount": 47780,
+  "chapterCount": 56,
+  "wordCount": 49068,
   "parts": [
     {
       "id": "about",
@@ -4190,6 +4190,166 @@
           ]
         }
       ]
+    },
+    {
+      "id": "homepod",
+      "number": 8,
+      "title": "HomePod",
+      "platform": "HomePod",
+      "isDevice": true,
+      "chapters": [
+        {
+          "id": "8.1",
+          "title": "Getting Started with VoiceOver on HomePod",
+          "partID": "homepod",
+          "file": "08-HomePod/01-getting-started-on-homepod.txt",
+          "sourceBody": "OVERVIEW\nHomePod and HomePod mini have no screen. VoiceOver on HomePod speaks the names of the touch controls on top of the speaker as you touch them, and it adds VoiceOver gestures for playback. Apple documents it in the HomePod User Guide and in an Apple Support article for HomePod and HomePod mini.\n\nHomePod does not run App Store apps, so there is no Access Mastery app for HomePod. You learn HomePod VoiceOver from this chapter on your iPhone, iPad, or Mac, and you turn it on from the Home app on one of those devices or with Siri.\n\nThis chapter is based on the HomePod User Guide for HomePod software version 27.2 or later and the Apple Support article published October 29, 2026. Siri availability, features, and commands vary by language, and country and region.\n\n\nWHAT YOU'LL LEARN\n- What VoiceOver does on a speaker with no screen.\n- How VoiceOver settings can carry over during setup.\n- How to turn VoiceOver on or off with Siri or in the Home app.\n- The three VoiceOver settings Apple lists for HomePod: Speaking Rate, Double-Tap Timeout, and Audio Ducking.\n\n\nWHAT VOICEOVER DOES ON HOMEPOD\nApple describes VoiceOver on HomePod and HomePod mini as a way to hear the names of the controls you touch. The controls are on the top of the speaker. With VoiceOver on, you touch or drag to hear a control's name, and then use VoiceOver gestures to use it. The next chapter covers those gestures.\n\n\nVOICEOVER DURING SETUP\nApple's Support article says that if you set up HomePod or HomePod mini with an iPhone or iPad that uses VoiceOver, your VoiceOver settings from that device automatically transfer to HomePod or HomePod mini. You can start using VoiceOver immediately.\n\nYou can also turn VoiceOver on or off after setup, using either method below.\n\n\nTURN VOICEOVER ON OR OFF WITH SIRI\n1. Use your voice to get Siri's attention.\n2. Say something like \"Turn on VoiceOver\" or \"Turn off VoiceOver.\"\n\n\nTURN VOICEOVER ON OR OFF IN THE HOME APP\nApple's steps, for the Home app on iPhone, iPad, or Mac:\n\n1. Open the Home app.\n2. Tap or click HomePod, then tap or click the Settings button.\n3. Select Accessibility.\n4. Select VoiceOver.\n5. Turn VoiceOver on or off.\n\nWith VoiceOver on your iPhone, the Home app is an ordinary iPhone app. Use the iPhone gestures from Part 1 to find the HomePod, the Settings button, and the switches.\n\n\nVOICEOVER SETTINGS FOR HOMEPOD\nThe same VoiceOver screen in the Home app has three settings that Apple lists:\n\n- Speaking Rate: how fast VoiceOver speaks the names of controls and feedback.\n- Double-Tap Timeout: the time allowed between two taps for VoiceOver to register a double tap.\n- Audio Ducking: lowers the media volume on HomePod while VoiceOver is speaking.\n\nApple does not list a rotor, typing, braille, or voice choice for VoiceOver on HomePod, so this book does not describe any.\n\n\nPRACTICE EXERCISE\n1. On your iPhone, open the Home app and find your HomePod.\n2. Open its Settings, then Accessibility, then VoiceOver.\n3. Listen to the VoiceOver switch and the three settings without changing them.\n4. If VoiceOver is off, turn it on, or ask Siri on HomePod to \"Turn on VoiceOver.\"\n5. Leave the settings screen open while you try the gestures in the next chapter, so you can turn VoiceOver off again if you want.\n\n\nQUICK REFERENCE SUMMARY\n- HomePod has no screen and no App Store apps. VoiceOver speaks the touch controls on top.\n- Setting up with an iPhone or iPad that uses VoiceOver transfers VoiceOver settings to HomePod.\n- Siri: say \"Turn on VoiceOver\" or \"Turn off VoiceOver.\"\n- Home app: HomePod > Settings > Accessibility > VoiceOver.\n- Settings Apple lists: Speaking Rate, Double-Tap Timeout, Audio Ducking.\n\n\nSOURCES\nUse VoiceOver on HomePod or HomePod mini, Apple Support:\nhttps://support.apple.com/en-us/105025\n\nUse VoiceOver on HomePod, HomePod User Guide:\nhttps://support.apple.com/guide/homepod/use-voiceover-rz0j2m88twyx/homepod",
+          "sections": [
+            {
+              "id": "overview",
+              "kind": "overview",
+              "sourceHeading": "OVERVIEW",
+              "heading": "Overview",
+              "text": "HomePod and HomePod mini have no screen. VoiceOver on HomePod speaks the names of the touch controls on top of the speaker as you touch them, and it adds VoiceOver gestures for playback. Apple documents it in the HomePod User Guide and in an Apple Support article for HomePod and HomePod mini.\n\nHomePod does not run App Store apps, so there is no Access Mastery app for HomePod. You learn HomePod VoiceOver from this chapter on your iPhone, iPad, or Mac, and you turn it on from the Home app on one of those devices or with Siri.\n\nThis chapter is based on the HomePod User Guide for HomePod software version 27.2 or later and the Apple Support article published October 29, 2026. Siri availability, features, and commands vary by language, and country and region."
+            },
+            {
+              "id": "what-youll-learn",
+              "kind": "learn",
+              "sourceHeading": "WHAT YOU'LL LEARN",
+              "heading": "What you'll learn",
+              "text": "- What VoiceOver does on a speaker with no screen.\n- How VoiceOver settings can carry over during setup.\n- How to turn VoiceOver on or off with Siri or in the Home app.\n- The three VoiceOver settings Apple lists for HomePod: Speaking Rate, Double-Tap Timeout, and Audio Ducking."
+            },
+            {
+              "id": "what-voiceover-does-on-homepod",
+              "kind": "teaching",
+              "sourceHeading": "WHAT VOICEOVER DOES ON HOMEPOD",
+              "heading": "What voiceover does on homepod",
+              "text": "Apple describes VoiceOver on HomePod and HomePod mini as a way to hear the names of the controls you touch. The controls are on the top of the speaker. With VoiceOver on, you touch or drag to hear a control's name, and then use VoiceOver gestures to use it. The next chapter covers those gestures."
+            },
+            {
+              "id": "voiceover-during-setup",
+              "kind": "teaching",
+              "sourceHeading": "VOICEOVER DURING SETUP",
+              "heading": "Voiceover during setup",
+              "text": "Apple's Support article says that if you set up HomePod or HomePod mini with an iPhone or iPad that uses VoiceOver, your VoiceOver settings from that device automatically transfer to HomePod or HomePod mini. You can start using VoiceOver immediately.\n\nYou can also turn VoiceOver on or off after setup, using either method below."
+            },
+            {
+              "id": "turn-voiceover-on-or-off-with-siri",
+              "kind": "teaching",
+              "sourceHeading": "TURN VOICEOVER ON OR OFF WITH SIRI",
+              "heading": "Turn voiceover on or off with siri",
+              "text": "1. Use your voice to get Siri's attention.\n2. Say something like \"Turn on VoiceOver\" or \"Turn off VoiceOver.\""
+            },
+            {
+              "id": "turn-voiceover-on-or-off-in-the-home-app",
+              "kind": "teaching",
+              "sourceHeading": "TURN VOICEOVER ON OR OFF IN THE HOME APP",
+              "heading": "Turn voiceover on or off in the home app",
+              "text": "Apple's steps, for the Home app on iPhone, iPad, or Mac:\n\n1. Open the Home app.\n2. Tap or click HomePod, then tap or click the Settings button.\n3. Select Accessibility.\n4. Select VoiceOver.\n5. Turn VoiceOver on or off.\n\nWith VoiceOver on your iPhone, the Home app is an ordinary iPhone app. Use the iPhone gestures from Part 1 to find the HomePod, the Settings button, and the switches."
+            },
+            {
+              "id": "voiceover-settings-for-homepod",
+              "kind": "teaching",
+              "sourceHeading": "VOICEOVER SETTINGS FOR HOMEPOD",
+              "heading": "Voiceover settings for homepod",
+              "text": "The same VoiceOver screen in the Home app has three settings that Apple lists:\n\n- Speaking Rate: how fast VoiceOver speaks the names of controls and feedback.\n- Double-Tap Timeout: the time allowed between two taps for VoiceOver to register a double tap.\n- Audio Ducking: lowers the media volume on HomePod while VoiceOver is speaking.\n\nApple does not list a rotor, typing, braille, or voice choice for VoiceOver on HomePod, so this book does not describe any."
+            },
+            {
+              "id": "practice-exercise",
+              "kind": "practice",
+              "sourceHeading": "PRACTICE EXERCISE",
+              "heading": "Practice exercise",
+              "text": "1. On your iPhone, open the Home app and find your HomePod.\n2. Open its Settings, then Accessibility, then VoiceOver.\n3. Listen to the VoiceOver switch and the three settings without changing them.\n4. If VoiceOver is off, turn it on, or ask Siri on HomePod to \"Turn on VoiceOver.\"\n5. Leave the settings screen open while you try the gestures in the next chapter, so you can turn VoiceOver off again if you want."
+            },
+            {
+              "id": "quick-reference",
+              "kind": "quickReference",
+              "sourceHeading": "QUICK REFERENCE SUMMARY",
+              "heading": "Quick reference summary",
+              "text": "- HomePod has no screen and no App Store apps. VoiceOver speaks the touch controls on top.\n- Setting up with an iPhone or iPad that uses VoiceOver transfers VoiceOver settings to HomePod.\n- Siri: say \"Turn on VoiceOver\" or \"Turn off VoiceOver.\"\n- Home app: HomePod > Settings > Accessibility > VoiceOver.\n- Settings Apple lists: Speaking Rate, Double-Tap Timeout, Audio Ducking."
+            },
+            {
+              "id": "sources",
+              "kind": "sources",
+              "sourceHeading": "SOURCES",
+              "heading": "Sources",
+              "text": "Use VoiceOver on HomePod or HomePod mini, Apple Support:\nhttps://support.apple.com/en-us/105025\n\nUse VoiceOver on HomePod, HomePod User Guide:\nhttps://support.apple.com/guide/homepod/use-voiceover-rz0j2m88twyx/homepod"
+            }
+          ]
+        },
+        {
+          "id": "8.2",
+          "title": "VoiceOver Gestures and Touch Controls on HomePod",
+          "partID": "homepod",
+          "file": "08-HomePod/02-homepod-gestures-and-controls.txt",
+          "sourceBody": "OVERVIEW\nWith VoiceOver on, the top of HomePod works like a tiny touch screen: you find a control first, then act on it. Apple's touch controls page puts it this way: as on iPhone and iPad, the controls require an extra tap when VoiceOver is turned on. For example, you tap twice to pause playback.\n\nThis chapter lists only the gestures Apple documents for HomePod and HomePod mini.\n\n\nWHAT YOU'LL LEARN\n- How to find and select a control on top of HomePod.\n- How to play, pause, change volume, and skip with VoiceOver on.\n- How to reach Siri with VoiceOver on.\n- How the same actions work when VoiceOver is off, so you can tell the two apart.\n\n\nFIND AND SELECT A CONTROL\n- Tap or drag your finger on the top of HomePod to hear the name of the control under your finger and select it.\n- Drag until you hear the control you want to use.\n\n\nVOICEOVER GESTURES APPLE DOCUMENTS\n- Double-tap to use the selected control, or Play/Pause if no control is selected.\n- Play or pause: select a play or pause control, then double-tap.\n- Change the volume: select a volume control, then double-tap and hold. The volume changes continuously while you hold your finger down.\n- Use Siri: when Play/Pause is selected, double-tap and hold. You can also use your voice to get Siri's attention.\n- Skip to the next song: triple-tap.\n- Go back to the previous song: quadruple-tap, while listening to a playlist or album.\n\n\nTHE SAME ACTIONS WITH VOICEOVER OFF\nApple's touch controls page lists these for HomePod without VoiceOver, which shows where the extra tap comes from:\n\n- Play and pause: tap the top of HomePod while media is playing. Tap again to resume.\n- Volume: tap, or touch and hold, the plus or minus button.\n- Next track: double-tap the top of HomePod.\n- Previous track: triple-tap, in a playlist or album only.\n- Dismiss an alarm or timer: tap anywhere on the top of HomePod.\n- Siri: touch and hold the top of HomePod until the multicolored light appears, then make your request.\n\n\nTROUBLESHOOTING\n- If double taps are not being recognized, Apple's Double-Tap Timeout setting controls the time allowed between two taps. Find it in the Home app under HomePod > Settings > Accessibility > VoiceOver.\n- If VoiceOver speech competes with music, Audio Ducking lowers the media volume while VoiceOver is speaking. It is in the same place.\n- If you want VoiceOver off, ask Siri to \"Turn off VoiceOver,\" or turn it off in the Home app.\n- Apple's HomePod pages do not give other VoiceOver troubleshooting steps. For anything else, use Apple Support for HomePod.\n\n\nPRACTICE EXERCISE\n1. Start some music on HomePod, for example by asking Siri.\n2. With VoiceOver on, drag a finger slowly across the top of HomePod and listen for each control name.\n3. Select the play or pause control, then double-tap to pause. Double-tap again to resume.\n4. Select a volume control, then double-tap and hold until the volume is where you want it.\n5. In a playlist or album, triple-tap to skip forward, then quadruple-tap to go back.\n\n\nQUICK REFERENCE SUMMARY\n- Touch or drag on top of HomePod to hear and select a control.\n- Double-tap: use the selected control, or Play/Pause if nothing is selected.\n- Double-tap and hold on a volume control: change volume continuously.\n- Double-tap and hold on Play/Pause: Siri.\n- Triple-tap: next song. Quadruple-tap: previous song in a playlist or album.\n- With VoiceOver on, every control takes one extra tap compared with VoiceOver off.\n\n\nSOURCES\nUse VoiceOver on HomePod or HomePod mini, Apple Support:\nhttps://support.apple.com/en-us/105025\n\nUse VoiceOver on HomePod, HomePod User Guide:\nhttps://support.apple.com/guide/homepod/use-voiceover-rz0j2m88twyx/homepod\n\nUse the touch controls on HomePod, HomePod User Guide:\nhttps://support.apple.com/guide/homepod/use-the-touch-controls-apd7ba1aa325/homepod",
+          "sections": [
+            {
+              "id": "overview",
+              "kind": "overview",
+              "sourceHeading": "OVERVIEW",
+              "heading": "Overview",
+              "text": "With VoiceOver on, the top of HomePod works like a tiny touch screen: you find a control first, then act on it. Apple's touch controls page puts it this way: as on iPhone and iPad, the controls require an extra tap when VoiceOver is turned on. For example, you tap twice to pause playback.\n\nThis chapter lists only the gestures Apple documents for HomePod and HomePod mini."
+            },
+            {
+              "id": "what-youll-learn",
+              "kind": "learn",
+              "sourceHeading": "WHAT YOU'LL LEARN",
+              "heading": "What you'll learn",
+              "text": "- How to find and select a control on top of HomePod.\n- How to play, pause, change volume, and skip with VoiceOver on.\n- How to reach Siri with VoiceOver on.\n- How the same actions work when VoiceOver is off, so you can tell the two apart."
+            },
+            {
+              "id": "find-and-select-a-control",
+              "kind": "teaching",
+              "sourceHeading": "FIND AND SELECT A CONTROL",
+              "heading": "Find and select a control",
+              "text": "- Tap or drag your finger on the top of HomePod to hear the name of the control under your finger and select it.\n- Drag until you hear the control you want to use."
+            },
+            {
+              "id": "voiceover-gestures-apple-documents",
+              "kind": "teaching",
+              "sourceHeading": "VOICEOVER GESTURES APPLE DOCUMENTS",
+              "heading": "Voiceover gestures apple documents",
+              "text": "- Double-tap to use the selected control, or Play/Pause if no control is selected.\n- Play or pause: select a play or pause control, then double-tap.\n- Change the volume: select a volume control, then double-tap and hold. The volume changes continuously while you hold your finger down.\n- Use Siri: when Play/Pause is selected, double-tap and hold. You can also use your voice to get Siri's attention.\n- Skip to the next song: triple-tap.\n- Go back to the previous song: quadruple-tap, while listening to a playlist or album."
+            },
+            {
+              "id": "the-same-actions-with-voiceover-off",
+              "kind": "teaching",
+              "sourceHeading": "THE SAME ACTIONS WITH VOICEOVER OFF",
+              "heading": "The same actions with voiceover off",
+              "text": "Apple's touch controls page lists these for HomePod without VoiceOver, which shows where the extra tap comes from:\n\n- Play and pause: tap the top of HomePod while media is playing. Tap again to resume.\n- Volume: tap, or touch and hold, the plus or minus button.\n- Next track: double-tap the top of HomePod.\n- Previous track: triple-tap, in a playlist or album only.\n- Dismiss an alarm or timer: tap anywhere on the top of HomePod.\n- Siri: touch and hold the top of HomePod until the multicolored light appears, then make your request."
+            },
+            {
+              "id": "troubleshooting",
+              "kind": "teaching",
+              "sourceHeading": "TROUBLESHOOTING",
+              "heading": "Troubleshooting",
+              "text": "- If double taps are not being recognized, Apple's Double-Tap Timeout setting controls the time allowed between two taps. Find it in the Home app under HomePod > Settings > Accessibility > VoiceOver.\n- If VoiceOver speech competes with music, Audio Ducking lowers the media volume while VoiceOver is speaking. It is in the same place.\n- If you want VoiceOver off, ask Siri to \"Turn off VoiceOver,\" or turn it off in the Home app.\n- Apple's HomePod pages do not give other VoiceOver troubleshooting steps. For anything else, use Apple Support for HomePod."
+            },
+            {
+              "id": "practice-exercise",
+              "kind": "practice",
+              "sourceHeading": "PRACTICE EXERCISE",
+              "heading": "Practice exercise",
+              "text": "1. Start some music on HomePod, for example by asking Siri.\n2. With VoiceOver on, drag a finger slowly across the top of HomePod and listen for each control name.\n3. Select the play or pause control, then double-tap to pause. Double-tap again to resume.\n4. Select a volume control, then double-tap and hold until the volume is where you want it.\n5. In a playlist or album, triple-tap to skip forward, then quadruple-tap to go back."
+            },
+            {
+              "id": "quick-reference",
+              "kind": "quickReference",
+              "sourceHeading": "QUICK REFERENCE SUMMARY",
+              "heading": "Quick reference summary",
+              "text": "- Touch or drag on top of HomePod to hear and select a control.\n- Double-tap: use the selected control, or Play/Pause if nothing is selected.\n- Double-tap and hold on a volume control: change volume continuously.\n- Double-tap and hold on Play/Pause: Siri.\n- Triple-tap: next song. Quadruple-tap: previous song in a playlist or album.\n- With VoiceOver on, every control takes one extra tap compared with VoiceOver off."
+            },
+            {
+              "id": "sources",
+              "kind": "sources",
+              "sourceHeading": "SOURCES",
+              "heading": "Sources",
+              "text": "Use VoiceOver on HomePod or HomePod mini, Apple Support:\nhttps://support.apple.com/en-us/105025\n\nUse VoiceOver on HomePod, HomePod User Guide:\nhttps://support.apple.com/guide/homepod/use-voiceover-rz0j2m88twyx/homepod\n\nUse the touch controls on HomePod, HomePod User Guide:\nhttps://support.apple.com/guide/homepod/use-the-touch-controls-apd7ba1aa325/homepod"
+            }
+          ]
+        }
+      ]
     }
   ],
   "index": [
@@ -4357,6 +4517,13 @@
       ]
     },
     {
+      "term": "Double-Tap Timeout (HomePod)",
+      "chapters": [
+        "8.1",
+        "8.2"
+      ]
+    },
+    {
       "term": "DOM versus Group web mode (Mac)",
       "chapters": [
         "3.8"
@@ -4423,6 +4590,13 @@
         "1.7",
         "1.14",
         "2.2"
+      ]
+    },
+    {
+      "term": "HomePod and HomePod mini",
+      "chapters": [
+        "8.1",
+        "8.2"
       ]
     },
     {

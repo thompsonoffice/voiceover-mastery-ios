@@ -30,6 +30,7 @@ struct CompactBrowseView: View {
     var body: some View {
         NavigationStack {
             List {
+                YourDeviceSection()
                 progressSection
                 partSection(title: "Devices", parts: library.book.devices)
                 partSection(title: "Also in this guide", parts: library.book.parts.filter { !$0.isDevice })
@@ -51,6 +52,9 @@ struct CompactBrowseView: View {
                         MissingView()
                     }
                 }
+            }
+            .navigationDestination(for: LessonRoute.self) { route in
+                LessonRouteDestination(route: route)
             }
         }
     }
@@ -93,12 +97,31 @@ struct CompactBrowseView: View {
 struct RegularBrowseView: View {
     @EnvironmentObject private var library: Library
     @EnvironmentObject private var progress: ProgressStore
-    @State private var partID: String? = "iphone"
+    @State private var partID: String?
     @State private var chapterID: String?
+    @State private var lesson: LessonRef?
+    @State private var showingPicker = false
 
     var body: some View {
         NavigationSplitView {
             List(selection: $partID) {
+                Section {
+                    SectionHeader("Your lesson path")
+                    if let id = progress.deviceID, let device = DevicePaths.path(id) {
+                        PathRowLabel(device: device)
+                            .tag(Self.pathTag(device.id) as String?)
+                            .accessibilityIdentifier("yourPath")
+                    }
+                    Button {
+                        showingPicker = true
+                    } label: {
+                        Text("Choose a different device")
+                            .font(.body)
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    }
+                    .accessibilityHint("Lists iPhone, iPad, Mac, Apple Vision Pro, Apple Watch, Apple TV, and HomePod.")
+                    .accessibilityIdentifier("changeDevice")
+                }
                 Section {
                     SectionHeader("Continue")
                     Text(summary)
@@ -107,6 +130,7 @@ struct RegularBrowseView: View {
                     if let chapter = progress.resumeChapter(in: library.book) {
                         Button {
                             partID = chapter.partID
+                            lesson = nil
                             chapterID = chapter.id
                         } label: {
                             ResumeLabel(chapter: chapter, sectionTitle: progress.resumeSectionTitle(in: library.book))
@@ -134,7 +158,9 @@ struct RegularBrowseView: View {
             .modifier(SolidScrollEdges())
             .navigationTitle("Access Mastery")
         } content: {
-            if let partID, let part = library.book.part(partID) {
+            if let partID, let device = Self.device(forTag: partID) {
+                LessonPathView(device: device, selection: $lesson)
+            } else if let partID, let part = library.book.part(partID) {
                 ChapterSelectableList(part: part, selection: $chapterID)
             } else {
                 Text("Choose a device or a part of the guide.")
@@ -142,7 +168,10 @@ struct RegularBrowseView: View {
                     .padding()
             }
         } detail: {
-            if let chapterID, let chapter = library.book.chapter(chapterID) {
+            if let lesson, let chapter = library.book.chapter(lesson.chapterID) {
+                ChapterReaderView(chapter: chapter, startSectionID: lesson.sectionID)
+                    .id(lesson.id)
+            } else if let chapterID, let chapter = library.book.chapter(chapterID) {
                 ChapterReaderView(chapter: chapter)
             } else {
                 Text("Choose a chapter to read it.")
@@ -150,6 +179,37 @@ struct RegularBrowseView: View {
                     .padding()
             }
         }
+        .onAppear {
+            if partID == nil {
+                partID = progress.deviceID.map(Self.pathTag) ?? "iphone"
+            }
+        }
+        .onChange(of: partID) {
+            lesson = nil
+        }
+        .onChange(of: chapterID) {
+            if chapterID != nil { lesson = nil }
+        }
+        .onChange(of: progress.deviceID) {
+            if let id = progress.deviceID { partID = Self.pathTag(id) }
+        }
+        .sheet(isPresented: $showingPicker) {
+            NavigationStack {
+                DevicePickerView(isGate: false)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Close") { showingPicker = false }
+                        }
+                    }
+            }
+        }
+    }
+
+    private static func pathTag(_ deviceID: String) -> String { "path:\(deviceID)" }
+
+    private static func device(forTag tag: String) -> DevicePath? {
+        guard tag.hasPrefix("path:") else { return nil }
+        return DevicePaths.path(String(tag.dropFirst(5)))
     }
 
     private var summary: String {

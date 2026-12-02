@@ -1,0 +1,84 @@
+# Captures App Store screenshots of the iPhone and iPad app in the simulator
+# (unsigned Debug build). Started by hand. No signing and no upload.
+name: iOS App Store screenshots
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenes:
+        description: Screenshot scenes (ScreenshotLaunch), space separated
+        default: "devices browse"
+
+jobs:
+  shots:
+    runs-on: macos-15
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the newest installed Xcode
+        run: |
+          shopt -s nullglob
+          candidates=(/Applications/Xcode_*.app)
+          if [ ${#candidates[@]} -eq 0 ]; then XCODE=/Applications/Xcode.app; else XCODE=$(printf '%s\n' "${candidates[@]}" | sort -V | tail -1); fi
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
+
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen xcbeautify
+          xcodegen generate
+
+      - name: Build for the iOS simulator
+        run: |
+          set -o pipefail
+          xcodebuild build -project VoiceOverMastery.xcodeproj -scheme VoiceOverMastery \
+            -destination "generic/platform=iOS Simulator" -configuration Debug \
+            -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO | xcbeautify
+
+      - name: Capture iPhone and iPad screenshots
+        run: |
+          set -euo pipefail
+          APP=$(find build/DerivedData/Build/Products/Debug-iphonesimulator -maxdepth 1 -name '*.app' -type d | head -1)
+          echo "App: $APP"
+          mkdir -p build/screenshots
+          pick() {
+            xcrun simctl list devices available -j | python3 -c "
+          import json,sys,re
+          want=sys.argv[1]
+          best=None
+          for rt,devs in json.load(sys.stdin)['devices'].items():
+              if 'iOS' not in rt: continue
+              for d in devs:
+                  if re.search(want,d['name']):
+                      key=(rt,d['name'])
+                      if best is None or key>best[0]: best=(key,d['udid'],d['name'])
+          print(best[1]); print(best[2],file=sys.stderr)" "$1"
+          }
+          for kind in iphone ipad; do
+            if [ $kind = iphone ]; then UDID=$(pick 'iPhone .*Pro Max'); else UDID=$(pick 'iPad Pro 13'); fi
+            xcrun simctl boot "$UDID" || true
+            xcrun simctl bootstatus "$UDID" -b
+            xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+            xcrun simctl install "$UDID" "$APP"
+            n=1
+            for scene in ${{ inputs.scenes }}; do
+              xcrun simctl terminate "$UDID" com.thompsonoffice.voiceovermastery || true
+              xcrun simctl launch "$UDID" com.thompsonoffice.voiceovermastery -VoiceOverMasteryScreenshot "$scene"
+              sleep 10
+              xcrun simctl io "$UDID" screenshot "build/screenshots/$kind-$(printf '%02d' $n)-$scene.png"
+              n=$((n+1))
+            done
+            xcrun simctl shutdown "$UDID" || true
+          done
+          python3 -m pip install --quiet pillow || pip3 install --quiet --break-system-packages pillow
+          python3 -c "
+          import glob
+          from PIL import Image
+          for p in sorted(glob.glob('build/screenshots/*.png')): print(p, Image.open(p).size)"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Access-Mastery-iOS-store-screenshots
+          path: build/screenshots
